@@ -4,7 +4,8 @@
  * Module dependencies.
  */
 
-var app = require('../app');
+// ### Load the Express application from the configuration folder.
+var app = require('./config/app');
 var debug = require('debug')('what-i-ate-today:server');
 var http = require('http');
 
