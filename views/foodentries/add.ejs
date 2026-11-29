@@ -1,0 +1,69 @@
+<!-- Load the shared header and navigation. -->
+<%- include('../partials/header.ejs') %>
+    <%- include('../partials/main_nav.ejs') %>
+
+        <main class="container py-4">
+            <h1>
+                <%= title %>
+            </h1>
+
+            <!--  Submit food details to the Create route. -->
+            <form action="/foodentries/add" method="post">
+
+                <div class="mb-3">
+                    <label for="foodName" class="form-label">Food Name</label>
+                    <input type="text" class="form-control" id="foodName" name="foodName" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="mealType" class="form-label">Meal Type</label>
+                    <select class="form-select" id="mealType" name="mealType" required>
+                        <option value="">Choose a meal</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Dinner">Dinner</option>
+                        <option value="Snack">Snack</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="date" class="form-label">Date</label>
+                    <input type="date" class="form-control" id="date" name="date" required>
+                </div>
+
+                <!--  Require nonnegative nutrition values and allow decimals. -->
+                <div class="mb-3">
+                    <label for="calories" class="form-label">Calories (kcal)</label>
+                    <input type="number" class="form-control" id="calories" name="calories" min="0" step="any" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="protein" class="form-label">Protein (g)</label>
+                    <input type="number" class="form-control" id="protein" name="protein" min="0" step="any" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="carbohydrates" class="form-label">Carbohydrates (g)</label>
+                    <input type="number" class="form-control" id="carbohydrates" name="carbohydrates" min="0" step="any"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="fat" class="form-label">Fat (g)</label>
+                    <input type="number" class="form-control" id="fat" name="fat" min="0" step="any" required>
+                </div>
+
+                <!--  Additional notes are optional. -->
+                <div class="mb-3">
+                    <label for="notes" class="form-label">Additional Notes</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">Save Entry</button>
+
+                <!--  Return to the directory without submitting the form. -->
+                <a href="/foodentries" class="btn btn-secondary">Cancel</a>
+            </form>
+        </main>
+
+        <%- include('../partials/footer.ejs') %>

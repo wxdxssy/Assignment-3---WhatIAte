@@ -1,27 +1,57 @@
-<!--  Load shared partials from the parent views folder. -->
+<!--  Load the shared header and navigation. -->
 <%- include('../partials/header.ejs') %>
-    <%- include('../partials/main_nav.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
 
-        <main class="container py-4">
-            <h1>
-                <%= title %>
-            </h1>
-            <p>View your recorded foods, calories, and macronutrients.</p>
+<main class="container py-4">
+  <h1><%= title %></h1>
+  <p>View your recorded foods, calories, and macronutrients.</p>
 
-            <!--  Show a message when the collection contains no entries. -->
-            <% if (foodList.length==0) { %>
-                <p>No food entries have been added yet.</p>
-                <% } else { %>
-                    <ul>
-                        <!--  Display the name of each retrieved food entry. -->
-                        <% foodList.forEach(function(food) { %>
-                            <li>
-                                <%= food.foodName %>
-                            </li>
-                            <% }); %>
-                    </ul>
-                    <% } %>
-        </main>
+  <!--  Open the form for adding another food entry. -->
+  <a href="/foodentries/add" class="btn btn-success mb-3">
+    Add Entry
+  </a>
 
-        <!--  Load the shared footer and navigation script. -->
-        <%- include('../partials/footer.ejs') %>
+  <% if (foodList.length == 0) { %>
+    <p>No food entries have been added yet.</p>
+  <% } else { %>
+
+    <!--  Allow the table to scroll horizontally on smaller screens. -->
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered">
+        <thead>
+          <tr>
+            <th scope="col">Food</th>
+            <th scope="col">Meal</th>
+            <th scope="col">Date</th>
+            <th scope="col">Calories (kcal)</th>
+            <th scope="col">Protein (g)</th>
+            <th scope="col">Carbohydrates (g)</th>
+            <th scope="col">Fat (g)</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!--  Create one table row for each MongoDB document. -->
+          <% foodList.forEach(function(food) { %>
+            <tr>
+              <td><%= food.foodName %></td>
+              <td><%= food.mealType %></td>
+
+              <!-- Display the stored date as year-month-day. -->
+              <td><%= food.date.toISOString().slice(0, 10) %></td>
+
+              <td><%= food.calories %></td>
+              <td><%= food.protein %></td>
+              <td><%= food.carbohydrates %></td>
+              <td><%= food.fat %></td>
+              <td><%= food.notes %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer.ejs') %>
