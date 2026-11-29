@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+</head>
+
+<body>
+  <!-- Display the title supplied by the router. -->
+  <h1><%= title %></h1>
+
+  <!-- Show a message when the collection is empty. -->
+  <% if (foodList.length == 0) { %>
+    <p>No food entries have been added yet.</p>
+  <% } else { %>
+    <ul>
+      <!--  Display the food name for each document retrieved. -->
+      <% foodList.forEach(function(food) { %>
+        <li><%= food.foodName %></li>
+      <% }); %>
+    </ul>
+  <% } %>
+</body>
+</html>
