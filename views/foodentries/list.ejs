@@ -1,25 +1,27 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %></title>
-</head>
+<!--  Load shared partials from the parent views folder. -->
+<%- include('../partials/header.ejs') %>
+    <%- include('../partials/main_nav.ejs') %>
 
-<body>
-  <!-- Display the title supplied by the router. -->
-  <h1><%= title %></h1>
+        <main class="container py-4">
+            <h1>
+                <%= title %>
+            </h1>
+            <p>View your recorded foods, calories, and macronutrients.</p>
 
-  <!-- Show a message when the collection is empty. -->
-  <% if (foodList.length == 0) { %>
-    <p>No food entries have been added yet.</p>
-  <% } else { %>
-    <ul>
-      <!--  Display the food name for each document retrieved. -->
-      <% foodList.forEach(function(food) { %>
-        <li><%= food.foodName %></li>
-      <% }); %>
-    </ul>
-  <% } %>
-</body>
-</html>
+            <!--  Show a message when the collection contains no entries. -->
+            <% if (foodList.length==0) { %>
+                <p>No food entries have been added yet.</p>
+                <% } else { %>
+                    <ul>
+                        <!--  Display the name of each retrieved food entry. -->
+                        <% foodList.forEach(function(food) { %>
+                            <li>
+                                <%= food.foodName %>
+                            </li>
+                            <% }); %>
+                    </ul>
+                    <% } %>
+        </main>
+
+        <!--  Load the shared footer and navigation script. -->
+        <%- include('../partials/footer.ejs') %>

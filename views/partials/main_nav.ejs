@@ -1,0 +1,37 @@
+<!-- ### Bootstrap navbar adapted from the official example.
+     Source: https://getbootstrap.com/docs/5.3/components/navbar/ -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+        <a class="navbar-brand" href="/">What I Ate Today</a>
+
+        <!-- ### Toggle navigation links on smaller screens. -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+            aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavigation">
+            <ul class="navbar-nav ms-auto">
+
+                <!-- Highlight Home only when its title is active. -->
+                <li class="nav-item">
+                    <% if (title=='Home' ) { %>
+                        <a class="nav-link active" aria-current="page" href="/">Home</a>
+                        <% } else { %>
+                            <a class="nav-link" href="/">Home</a>
+                            <% } %>
+                </li>
+
+                <!-- Highlight the food directory on its listing page. -->
+                <li class="nav-item">
+                    <% if (title=='Food Entries' ) { %>
+                        <a class="nav-link active" aria-current="page" href="/foodentries">Food Entries</a>
+                        <% } else { %>
+                            <a class="nav-link" href="/foodentries">Food Entries</a>
+                            <% } %>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>

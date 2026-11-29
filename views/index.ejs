@@ -1,11 +1,38 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<!-- Load the shared document header and navigation. -->
+<%- include('partials/header.ejs') %>
+  <%- include('partials/main_nav.ejs') %>
+
+    <main class="container py-5">
+      <!--  Introduce the application and its purpose. -->
+      <section class="bg-light p-4 rounded mb-4">
+        <h1>What I Ate Today</h1>
+        <h2>Track your meals, calories, and macros.</h2>
+
+        <p>
+          Record the foods you eat along with their calories, protein,
+          carbohydrates, and fat. Review your entries and keep your
+          food records up to date.
+        </p>
+
+        <!--  Open the public collection listing. -->
+        <a class="btn btn-success" href="/foodentries">
+          View Food Entries
+        </a>
+      </section>
+
+      <!--  Explain the application's main features. -->
+      <section>
+        <h2>Your Food Directory</h2>
+        <p>
+          Add a food entry with its meal type, date, and nutrition values.
+          Edit an entry when details change, or delete it after confirming.
+        </p>
+        <p>
+          Nutrition values are entered manually. This demonstration
+          application uses a shared public collection.
+        </p>
+      </section>
+    </main>
+
+    <!--  Load the shared footer and Bootstrap script. -->
+    <%- include('partials/footer.ejs') %>
