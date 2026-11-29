@@ -1,0 +1,8 @@
+### Dependencies are reinstalled using npm install.
+node_modules/
+
+### Keep local database credentials out of GitHub.
+.env
+
+### Exclude npm debug logs.
+npm-debug.log*
