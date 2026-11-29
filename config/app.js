@@ -1,3 +1,6 @@
+// ### Load the root .env file before reading database configuration.
+require('dotenv').config();
+
 let createError = require('http-errors');
 let express = require('express');
 let path = require('path');
@@ -8,6 +11,19 @@ let indexRouter = require('../routes/index');
 let usersRouter = require('../routes/users');
 
 let app = express();
+
+// ### Load Mongoose and the database configuration.
+let mongoose = require('mongoose');
+let DB = require('./db');
+
+// ### Connect to MongoDB Atlas using the private environment value.
+mongoose.connect(DB.URI)
+  .then(function() {
+    console.log('Connected to MongoDB Atlas');
+  })
+  .catch(function(error) {
+    console.log('MongoDB connection failed: ' + error.message);
+  });
 
 // view engine setup
 app.set('views', path.join(__dirname, '../views'));
