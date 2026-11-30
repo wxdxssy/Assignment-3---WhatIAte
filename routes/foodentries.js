@@ -4,6 +4,14 @@ let router = express.Router();
 
 // ### Load the model used to access the foodentries collection.
 let FoodEntry = require('../models/foodentry');
+// ### Require a Passport login before allowing write operations.
+function requireAuthentication(req, res, next) {
+  if (!req.isAuthenticated()) {
+    return res.redirect('/login');
+  }
+
+  next();
+}
 
 // ### Retrieve all food entries and display the listing page.
 router.get('/', async function (req, res, next) {
@@ -21,12 +29,12 @@ router.get('/', async function (req, res, next) {
 });
 
 // ### Display the form for creating a food entry.
-router.get('/add', function (req, res, next) {
+router.get('/add', requireAuthentication, function(req, res, next) {
     res.render('foodentries/add', { title: 'Add Entry' });
 });
 
 // ### Save a new food entry submitted through the form.
-router.post('/add', async function (req, res, next) {
+router.post('/add', requireAuthentication, async function(req, res, next) {
     try {
         // ### Read the expected fields from the submitted form.
         let newFoodEntry = new FoodEntry({
@@ -52,7 +60,7 @@ router.post('/add', async function (req, res, next) {
 });
 
 // ### Find the selected entry and display its edit form.
-router.get('/edit/:id', async function (req, res, next) {
+router.get('/edit/:id', requireAuthentication, async function(req, res, next) {
     try {
         let foodToEdit = await FoodEntry.findById(req.params.id);
 
@@ -72,7 +80,7 @@ router.get('/edit/:id', async function (req, res, next) {
 });
 
 // ### Save changes to the selected food entry.
-router.post('/edit/:id', async function (req, res, next) {
+router.post('/edit/:id', requireAuthentication, async function(req, res, next) {
     try {
         // ### Retrieve the existing document using its MongoDB ID.
         let foodToEdit = await FoodEntry.findById(req.params.id);
@@ -103,7 +111,7 @@ router.post('/edit/:id', async function (req, res, next) {
 });
 
 // ### Delete the selected food entry after a submitted confirmation.
-router.post('/delete/:id', async function (req, res, next) {
+router.post('/delete/:id', requireAuthentication, async function(req, res, next) {
     try {
         // ### Delete only the document matching the selected ID.
         await FoodEntry.deleteOne({ _id: req.params.id });

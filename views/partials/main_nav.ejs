@@ -30,6 +30,27 @@
                             <a class="nav-link" href="/foodentries">Food Entries</a>
                             <% } %>
                 </li>
+                <!-- ### Show the signed-in user's name and logout control. -->
+                <% if (currentUser) { %>
+                    <li class="nav-item">
+                        <span class="navbar-text">
+                            Welcome, <%= currentUser.displayName %>
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <form action="/logout" method="post">
+                            <button type="submit" class="btn btn-link nav-link">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                    <% } else { %>
+                        <!-- ### Allow signed-out visitors to open the login page. -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="/login">Login</a>
+                        </li>
+                        <% } %>
 
             </ul>
         </div>

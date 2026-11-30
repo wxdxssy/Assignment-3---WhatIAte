@@ -1,4 +1,4 @@
-<!--  Load the shared header and navigation. -->
+<!-- ### Load the shared header and navigation. -->
 <%- include('../partials/header.ejs') %>
 <%- include('../partials/main_nav.ejs') %>
 
@@ -6,16 +6,23 @@
   <h1><%= title %></h1>
   <p>View your recorded foods, calories, and macronutrients.</p>
 
-  <!--  Open the form for adding another food entry. -->
-  <a href="/foodentries/add" class="btn btn-success mb-3">
-    Add Entry
-  </a>
+  <!-- ### Only authenticated users can see the Add Entry button. -->
+  <% if (currentUser) { %>
+    <a href="/foodentries/add" class="btn btn-success mb-3">
+      Add Entry
+    </a>
+  <% } else { %>
+    <p>
+      <a href="/login">Sign in</a> to add, edit, or delete entries.
+    </p>
+  <% } %>
 
+  <!-- ### Explain when the collection contains no records. -->
   <% if (foodList.length == 0) { %>
     <p>No food entries have been added yet.</p>
   <% } else { %>
 
-    <!--  Allow the table to scroll horizontally on smaller screens. -->
+    <!-- ### Allow horizontal scrolling on smaller screens. -->
     <div class="table-responsive">
       <table class="table table-striped table-bordered">
         <thead>
@@ -28,18 +35,22 @@
             <th scope="col">Carbohydrates (g)</th>
             <th scope="col">Fat (g)</th>
             <th scope="col">Notes</th>
-            <th scope="col">Actions</th>
+
+            <!-- ### Show the Actions heading only when signed in. -->
+            <% if (currentUser) { %>
+              <th scope="col">Actions</th>
+            <% } %>
           </tr>
         </thead>
 
         <tbody>
-          <!--  Create one table row for each MongoDB document. -->
+          <!-- ### Display one row for each MongoDB document. -->
           <% foodList.forEach(function(food) { %>
             <tr>
               <td><%= food.foodName %></td>
               <td><%= food.mealType %></td>
 
-              <!-- Display the stored date as year-month-day. -->
+              <!-- ### Display the date in year-month-day format. -->
               <td><%= food.date.toISOString().slice(0, 10) %></td>
 
               <td><%= food.calories %></td>
@@ -47,14 +58,25 @@
               <td><%= food.carbohydrates %></td>
               <td><%= food.fat %></td>
               <td><%= food.notes %></td>
-              <td><a href="/foodentries/edit/<%= food._id %>"
-                class="btn btn-primary btn-sm">Edit</a>
-                <!-- ### Cancel prevents submission; OK submits the deletion request. -->
-                <form action="/foodentries/delete/<%= food._id %>"
+
+              <!-- ### Only signed-in users see Edit and Delete. -->
+              <% if (currentUser) { %>
+                <td>
+                  <a href="/foodentries/edit/<%= food._id %>"
+                    class="btn btn-primary btn-sm">
+                    Edit
+                  </a>
+
+                  <!-- ### Cancel prevents the deletion request. -->
+                  <form action="/foodentries/delete/<%= food._id %>"
                     method="post" class="d-inline"
                     onsubmit="return confirm('Are you sure you want to delete this food entry?');">
-                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                </form></td>
+                    <button type="submit" class="btn btn-danger btn-sm">
+                      Delete
+                    </button>
+                  </form>
+                </td>
+              <% } %>
             </tr>
           <% }); %>
         </tbody>
@@ -63,4 +85,5 @@
   <% } %>
 </main>
 
+<!-- ### Load the shared footer and Bootstrap script. -->
 <%- include('../partials/footer.ejs') %>
