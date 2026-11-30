@@ -102,5 +102,19 @@ router.post('/edit/:id', async function (req, res, next) {
     }
 });
 
+// ### Delete the selected food entry after a submitted confirmation.
+router.post('/delete/:id', async function (req, res, next) {
+    try {
+        // ### Delete only the document matching the selected ID.
+        await FoodEntry.deleteOne({ _id: req.params.id });
+
+        // ### Display the remaining entries.
+        res.redirect('/foodentries');
+    } catch (error) {
+        // ### Forward database errors to the error handler.
+        next(error);
+    }
+});
+
 // ### Make this router available to the Express application.
 module.exports = router;
