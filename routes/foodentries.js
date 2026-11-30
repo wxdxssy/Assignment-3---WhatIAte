@@ -51,6 +51,56 @@ router.post('/add', async function (req, res, next) {
     }
 });
 
+// ### Find the selected entry and display its edit form.
+router.get('/edit/:id', async function (req, res, next) {
+    try {
+        let foodToEdit = await FoodEntry.findById(req.params.id);
+
+        // ### Handle an entry that has already been removed.
+        if (!foodToEdit) {
+            return res.status(404).send('Food entry not found.');
+        }
+
+        res.render('foodentries/edit', {
+            title: 'Edit Entry',
+            food: foodToEdit
+        });
+    } catch (error) {
+        // ### Forward database errors to the error handler.
+        next(error);
+    }
+});
+
+// ### Save changes to the selected food entry.
+router.post('/edit/:id', async function (req, res, next) {
+    try {
+        // ### Retrieve the existing document using its MongoDB ID.
+        let foodToEdit = await FoodEntry.findById(req.params.id);
+
+        if (!foodToEdit) {
+            return res.status(404).send('Food entry not found.');
+        }
+
+        // ### Replace its field values with the submitted form values.
+        foodToEdit.foodName = req.body.foodName.trim();
+        foodToEdit.mealType = req.body.mealType;
+        foodToEdit.date = req.body.date;
+        foodToEdit.calories = req.body.calories;
+        foodToEdit.protein = req.body.protein;
+        foodToEdit.carbohydrates = req.body.carbohydrates;
+        foodToEdit.fat = req.body.fat;
+        foodToEdit.notes = req.body.notes;
+
+        // ### Validate and save the existing document.
+        await foodToEdit.save();
+
+        // ### Display the directory with the updated values.
+        res.redirect('/foodentries');
+    } catch (error) {
+        // ### Forward validation or database errors to the error handler.
+        next(error);
+    }
+});
 
 // ### Make this router available to the Express application.
 module.exports = router;

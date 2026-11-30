@@ -1,0 +1,86 @@
+<!-- ### Load the shared header and navigation. -->
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<main class="container py-4">
+  <h1><%= title %></h1>
+
+  <!-- ### Submit changes for this specific MongoDB document. -->
+  <form action="/foodentries/edit/<%= food._id %>" method="post">
+
+    <!-- ### Pre-fill the food name with its saved value. -->
+    <div class="mb-3">
+      <label for="foodName" class="form-label">Food Name</label>
+      <input type="text" class="form-control"
+        id="foodName" name="foodName"
+        value="<%= food.foodName %>" required>
+    </div>
+
+    <!-- ### Select the entry's current meal type. -->
+    <div class="mb-3">
+      <label for="mealType" class="form-label">Meal Type</label>
+      <select class="form-select" id="mealType" name="mealType" required>
+        <option value="">Choose a meal</option>
+
+        <% ['Breakfast', 'Lunch', 'Dinner', 'Snack'].forEach(function(meal) { %>
+          <% if (food.mealType == meal) { %>
+            <option value="<%= meal %>" selected><%= meal %></option>
+          <% } else { %>
+            <option value="<%= meal %>"><%= meal %></option>
+          <% } %>
+        <% }); %>
+      </select>
+    </div>
+
+    <!-- ### Format the saved date for the date input. -->
+    <div class="mb-3">
+      <label for="date" class="form-label">Date</label>
+      <input type="date" class="form-control"
+        id="date" name="date"
+        value="<%= food.date.toISOString().slice(0, 10) %>" required>
+    </div>
+
+    <!-- ### Display saved nutrition values and reject negative inputs. -->
+    <div class="mb-3">
+      <label for="calories" class="form-label">Calories (kcal)</label>
+      <input type="number" class="form-control"
+        id="calories" name="calories"
+        value="<%= food.calories %>" min="0" step="any" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="protein" class="form-label">Protein (g)</label>
+      <input type="number" class="form-control"
+        id="protein" name="protein"
+        value="<%= food.protein %>" min="0" step="any" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="carbohydrates" class="form-label">Carbohydrates (g)</label>
+      <input type="number" class="form-control"
+        id="carbohydrates" name="carbohydrates"
+        value="<%= food.carbohydrates %>" min="0" step="any" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="fat" class="form-label">Fat (g)</label>
+      <input type="number" class="form-control"
+        id="fat" name="fat"
+        value="<%= food.fat %>" min="0" step="any" required>
+    </div>
+
+    <!-- ### Display the saved optional notes. -->
+    <div class="mb-3">
+      <label for="notes" class="form-label">Additional Notes</label>
+      <textarea class="form-control" id="notes" name="notes"
+        rows="3"><%= food.notes %></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+
+    <!-- ### Return to the directory without saving changes. -->
+    <a href="/foodentries" class="btn btn-secondary">Cancel</a>
+  </form>
+</main>
+
+<%- include('../partials/footer.ejs') %>

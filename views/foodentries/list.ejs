@@ -28,6 +28,7 @@
             <th scope="col">Carbohydrates (g)</th>
             <th scope="col">Fat (g)</th>
             <th scope="col">Notes</th>
+            <th scope="col">Actions</th>
           </tr>
         </thead>
 
@@ -46,6 +47,8 @@
               <td><%= food.carbohydrates %></td>
               <td><%= food.fat %></td>
               <td><%= food.notes %></td>
+              <td><a href="/foodentries/edit/<%= food._id %>"
+                class="btn btn-primary btn-sm">Edit</a></td>
             </tr>
           <% }); %>
         </tbody>
