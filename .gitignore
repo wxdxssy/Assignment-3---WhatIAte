@@ -6,3 +6,6 @@ node_modules/
 
 ### Exclude npm debug logs.
 npm-debug.log*
+
+### Exclude ZIP archives from version control.
+*.zip
