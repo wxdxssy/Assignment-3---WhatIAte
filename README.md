@@ -93,8 +93,8 @@ AI was used assist in the creation of the visual wireframe
 Public repository:
 https://github.com/wxdxssy/Assignment-3---WhatIAte
 
-Live website:
-Deployment pending.
+Live website: https://assignment-3-whatiate.onrender.com/
+
 
 The server uses the hosting provider's PORT environment variable
 when supplied and otherwise defaults to port 3000.
