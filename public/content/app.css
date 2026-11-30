@@ -1,0 +1,67 @@
+/* ### Apply the application's cream-and-sage palette. */
+body {
+    background-color: #F3F1E9;
+    color: #344238;
+    font-family: Verdana, Geneva, Arial, sans-serif;
+}
+
+/* ### Give the shared navigation and footer a sage background. */
+.navbar,
+footer {
+    background-color: #DDE3D8;
+}
+
+/* ### Match navigation text to the application's palette. */
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: #344238;
+}
+
+/* ### Make the selected page and focused links easy to identify. */
+.navbar .nav-link.active,
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: #243329;
+    text-decoration: underline;
+}
+
+/* ### Separate the page content from navigation and footer. */
+main.container {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+/* ### Present the Home page introduction in rounded panels. */
+main section {
+    background-color: #E8EBE3;
+    border: 1px solid #D4DCCF;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* ### Keep form fields grouped within a clear content panel. */
+main form {
+    background-color: #E8EBE3;
+    border: 1px solid #D4DCCF;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* ### Keep the inline Delete form compact within its table cell. */
+td form {
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+/* ### Vertically align table content and action buttons. */
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+/* ### Separate the footer from the main content. */
+footer {
+    border-top: 1px solid #D4DCCF;
+}
